@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Menu, X, ShoppingBag, Search, Baby } from "lucide-react";
 import Container from "./Container";
+import { useCart } from "@/context/CartContext";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -11,10 +12,12 @@ const navLinks = [
   { name: "Clothing", href: "/products?category=Clothing" },
   { name: "Feeding", href: "/products?category=Feeding" },
   { name: "Toys", href: "/products?category=Toys" },
+  { name: "Admin", href: "/admin/products" },
 ];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { totalItems } = useCart();
 
   return (
     <header className="sticky top-0 z-50 bg-brand-surface/95 backdrop-blur border-b border-brand-border">
@@ -69,8 +72,8 @@ export default function Navbar() {
             >
               <ShoppingBag className="w-4 h-4" />
               <span className="hidden xs:inline">Cart</span>
-              <span className="bg-brand-primary text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">
-                2
+              <span className="bg-brand-primary text-white text-[10px] min-w-4 h-4 px-1 rounded-full flex items-center justify-center">
+                {totalItems}
               </span>
             </Link>
 
