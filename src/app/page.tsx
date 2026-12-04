@@ -1,3 +1,4 @@
+// export const dynamic = "force-dynamic";
 /* eslint-disable @next/next/no-img-element */
 
 import Link from "next/link";
@@ -6,8 +7,6 @@ import Container from "@/components/layout/Container";
 import ProductCard from "@/components/products/ProductCard";
 import { IProduct, Product } from "@/models/Product";
 import { connectDB } from "@/lib/mongodb";
-
-export const dynamic = "force-dynamic";
 
 async function getFeaturedProducts(): Promise<IProduct[]> {
   try {
